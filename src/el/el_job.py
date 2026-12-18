@@ -33,12 +33,12 @@ class ExtractLoadPipeline(DatabaseConnector, ABC):
 
     # Companies accessible in free FMP plan
     available_companies = [
-        "AAPL", "AAL", "ABBV", "ADBE", "AMZN", "AMD", "ATVI", "BABA", "BA", "BAC", "BILI", "BIDU", "C", "CARR", "CCL",
-        "COIN", "COST", "CSCO", "CVX", "CPRX", "DAL", "DIS", "DOCU", "ET", "ETSY", "F", "FDX", "FUBO", "GE", "GM", "GOOGL",
-        "GS", "HCA", "HOOD", "INTC", "JNJ", "JPM", "KO", "LCID", "LMT", "META", "MGM", "MRNA", "MRO", "MSFT", "NIO", "NKE",
-        "NOK", "NVDA", "PEP", "PFE", "PINS", "PLTR", "PYPL", "RBLX", "RIVN", "RIOT", "ROKU", "RKT", "SBUX", "SHOP", "SNAP",
-        "SOFI", "SONY", "SPY", "SPYG", "SQ", "SIRI", "T", "TGT", "TSM", "TSLA", "TLRY", "TWTR", "UAL", "UBER", "UNH", "V",
-        "VIAC", "VWO", "VZ", "WBA", "WFC", "WMT", "XOM", "ZM"
+        "AAPL", "TSLA", "AMZN", "MSFT", "NVDA", "GOOGL", "META", "NFLX", "JPM", "V", "BAC", "PYPL", "DIS", "T", "PFE",
+        "COST", "INTC", "KO", "TGT", "NKE", "SPY", "BA", "BABA", "XOM", "WMT", "GE", "CSCO", "VZ", "JNJ", "CVX",
+        "PLTR", "SQ", "SHOP", "SBUX", "SOFI", "HOOD", "RBLX", "SNAP", "AMD", "UBER", "FDX", "ABBV", "ETSY", "MRNA", "LMT",
+        "GM", "F", "LCID", "CCL", "DAL", "UAL", "AAL", "TSM", "SONY", "ET", "MRO", "COIN", "RIVN", "RIOT", "CPRX",
+        "VWO", "SPYG", "NOK", "ROKU", "VIAC", "ATVI", "BIDU", "DOCU", "ZM", "PINS", "TLRY", "WBA", "MGM", "NIO", "C",
+        "GS", "WFC", "ADBE", "PEP", "UNH", "CARR", "HCA", "TWTR", "BILI", "SIRI", "FUBO", "RKT"
     ]
 
     log_path = Path(__file__).resolve().parents[2] / "el_logs" / "ingestion.log"
