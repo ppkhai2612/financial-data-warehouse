@@ -20,27 +20,66 @@ depends_on: Union[str, Sequence[str], None] = None
 
 def upgrade() -> None:
     """Upgrade schema."""
-    op.add_column('balance_sheet_stmt', sa.Column('source', sa.String(length=100), nullable=False), schema='raw')
-    op.add_column('cash_flow_stmt', sa.Column('source', sa.String(length=100), nullable=False), schema='raw')
-    op.add_column('company_dividends', sa.Column('source', sa.String(length=100), nullable=False), schema='raw')
-    op.add_column('company_profile', sa.Column('source', sa.String(length=100), nullable=False), schema='raw')
-    op.add_column('earnings_reports', sa.Column('source', sa.String(length=100), nullable=False), schema='raw')
-    op.add_column('income_stmt', sa.Column('source', sa.String(length=100), nullable=False), schema='raw')
-    op.add_column('price_changes', sa.Column('source', sa.String(length=100), nullable=False), schema='raw')
-    op.add_column('shares_float', sa.Column('source', sa.String(length=100), nullable=False), schema='raw')
-    op.add_column('stock_quotes', sa.Column('source', sa.String(length=100), nullable=False), schema='raw')
-    op.add_column('stock_splits', sa.Column('source', sa.String(length=100), nullable=False), schema='raw')
+
+    inspector = sa.inspect(op.get_bind())
+    schema = "raw"
+    tables = [
+        "balance_sheet_stmt",
+        "cash_flow_stmt",
+        "company_dividends",
+        "company_profile",
+        "earnings_reports",
+        "income_stmt",
+        "price_changes",
+        "shares_float",
+        "stock_quotes",
+        "stock_splits",
+    ]
+
+    for table in tables:
+        if inspector.has_table(table, schema=schema):
+            columns = {
+                column["name"]
+                for column in inspector.get_columns(table, schema=schema)
+            }
+
+            if "source" not in columns:
+                op.add_column(
+                    table,
+                    sa.Column(
+                        "source",
+                        sa.String(length=100),
+                        nullable=False,
+                        server_default="FMP",
+                    ),
+                    schema=schema,
+                )
 
 
 def downgrade() -> None:
     """Downgrade schema."""
-    op.drop_column('stock_splits', 'source', schema='raw')
-    op.drop_column('stock_quotes', 'source', schema='raw')
-    op.drop_column('shares_float', 'source', schema='raw')
-    op.drop_column('price_changes', 'source', schema='raw')
-    op.drop_column('income_stmt', 'source', schema='raw')
-    op.drop_column('earnings_reports', 'source', schema='raw')
-    op.drop_column('company_profile', 'source', schema='raw')
-    op.drop_column('company_dividends', 'source', schema='raw')
-    op.drop_column('cash_flow_stmt', 'source', schema='raw')
-    op.drop_column('balance_sheet_stmt', 'source', schema='raw')
+
+    inspector = sa.inspect(op.get_bind())
+    schema = "raw"
+    tables = [
+        "stock_splits",
+        "stock_quotes",
+        "shares_float",
+        "price_changes",
+        "income_stmt",
+        "earnings_reports",
+        "company_profile",
+        "company_dividends",
+        "cash_flow_stmt",
+        "balance_sheet_stmt",
+    ]
+
+    for table in tables:
+        if inspector.has_table(table, schema=schema):
+            columns = {
+                column["name"]
+                for column in inspector.get_columns(table, schema=schema)
+            }
+
+            if "source" in columns:
+                op.drop_column(table, "source", schema=schema)
