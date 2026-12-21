@@ -74,4 +74,4 @@ if __name__ == "__main__":
         raise ValueError("end_date must be greater than start_date")
 
     df = build_dim_date(start_date=start_date, end_date=end_date)
-    export_csv(df, "dim_date.csv")
+    export_csv(df, "dates.csv")
