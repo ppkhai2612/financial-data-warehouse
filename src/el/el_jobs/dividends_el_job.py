@@ -51,8 +51,8 @@ class DividendsELJob(ExtractLoadPipeline):
                 data = self.extract(endpoint="/dividends-calendar")
                 if data:
                     break
-            if data:
-                all_data.extend(data)
+        if data:
+            all_data.extend(data)
 
         self._log(header="EXTRACTING End - endpoint: Dividends")
 
