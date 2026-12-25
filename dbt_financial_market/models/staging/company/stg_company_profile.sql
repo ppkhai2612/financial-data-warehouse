@@ -43,7 +43,7 @@ renamed_and_typed AS (
        NULLIF( (elem->>'state'), '')::VARCHAR(50)                       AS state_code,
        NULLIF( (elem->>'zip'), '')::VARCHAR(20)                         AS postal_code,
        NULLIF( (elem->>'image'), '')::VARCHAR(300)                      AS logo_url,
-       NULLIF( (elem->>'ipoDATE'), '')::DATE                            AS ipo_DATE,
+       NULLIF( (elem->>'ipoDATE'), '')::DATE                            AS ipo_date,
        NULLIF( (elem->>'defaultImage'), '')::BOOLEAN                    AS has_default_logo,
        NULLIF( (elem->>'isEtf'), '')::BOOLEAN                           AS is_etf,
        NULLIF( (elem->>'isActivelyTrading'), '')::BOOLEAN               AS is_actively_trading,
